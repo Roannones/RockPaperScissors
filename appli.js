@@ -1,3 +1,16 @@
+let humanScore = 0;
+let computerScore=0;
+let index=1;
+const rock =document.querySelector("#Rock");
+rock.addEventListener("click",()=>playGame("rock",index));
+const scissor=document.querySelector("#Scissor");
+scissor.addEventListener("click",()=>playGame("scissor",index));
+const paper =document.querySelector("#Paper");
+paper.addEventListener("click",()=>playGame("paper",index));
+const container=document.querySelector(".container");
+const gameValue= document.createElement("div");
+const FinalegameValue= document.createElement("div");
+
 getComputerChoice=function(){
     let a = parseInt(Math.random()*10);
     if(a%3 ==0){
@@ -9,16 +22,8 @@ getComputerChoice=function(){
     if(a%3 ==2){
         return "scissor";
 
-    }
-        
+    }       
 }
-getHumanChoice=function(){
-    let HumanChoice = window.prompt("Choose Rock, Paper or scissor");
-    return HumanChoice.toLowerCase();
-
-};
-let humanScore = 0;
-let computerScore=0;
 
 playRound = function(computerChoice,humanChoice){
     if(humanChoice=="paper" && computerChoice=="scissor"){
@@ -40,15 +45,17 @@ playRound = function(computerChoice,humanChoice){
     }
 };
 
-playGame = function(){
-    for (let index = 0; index < 5; index++) {
-        let humanselection=getHumanChoice();
+playGame = function(humanselection){
+    if(index<5){
         let computerselection=getComputerChoice();
-        console.log(playRound(computerselection,humanselection));         
+        gameValue.textContent=playRound(computerselection,humanselection);
+        container.appendChild(gameValue);
+   
     }
-
+    if(index==5){
+        FinalegameValue.textContent=("computer score : " + computerScore + " vs your score " + humanScore);
+        container.appendChild(FinalegameValue);
+    } 
+    index++;        
 }
-
-
-playGame();
-console.log("computer score : " + computerScore + " vs your score " + humanScore)
+    
